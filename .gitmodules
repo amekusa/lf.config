@@ -1,0 +1,3 @@
+[submodule "chores.sh"]
+	path = chores.sh
+	url = ../chores.sh.git
