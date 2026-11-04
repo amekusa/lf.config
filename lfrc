@@ -1,4 +1,4 @@
-# ==== LF File Manager Config ====
+# === LF File Manager Config ===
 
 # interpreter for shell commands
 set shell bash
@@ -42,7 +42,7 @@ set preview
 set previewer ~/.config/lf/preview.sh
 
 
-# ---- KEYMAPS ----
+# ---- Keymaps ----
 clearmaps # remove default bindings
 
 # NOTE:
@@ -69,7 +69,7 @@ map <space> $$lf_previewer $f | less -r
 map <tab> set preview! # toggle preview column
 
 
-# -- MOVEMENTS --
+# -- Movements --
 map h updir
 map j down
 map k up
@@ -95,7 +95,7 @@ map <m-up>   scroll-up
 map <m-down> scroll-down
 
 
-# -- SEARCH --
+# -- Search --
 map f find
 map , find-prev
 map ; find-next
@@ -105,7 +105,7 @@ map n search-next
 map F :setfilter; filter
 
 
-# -- FILE OPERATIONS --
+# -- File operations --
 map <s-up>    :up; toggle
 map <s-down>  :toggle; down
 map <s-left>  invert
@@ -133,7 +133,7 @@ map r rename
 map m push %mv<space>$fx<space> # move
 
 
-# -- SORTING --
+# -- Sorting --
 map sr set reverse!
 map sn :set sortby natural; set info
 map se :set sortby ext;     set info
@@ -143,7 +143,7 @@ map sa :set sortby atime;   set info atime
 map sc :set sortby ctime;   set info ctime
 
 
-# -- FILE INFO --
+# -- File info --
 map zn set info
 map zs set info size
 map zt set info time
@@ -151,7 +151,7 @@ map za set info atime
 map zc set info ctime
 
 
-# -- SHELL INTEGRATION --
+# -- Shell integration --
 map \$ shell
 map \! shell-wait
 map \& shell-async
@@ -172,12 +172,13 @@ map X $$f
 map a push %mkdir<space>-p<space>
 
 
-# ---- COMMANLINE KEYMAPS ----
+
+# ---- Commanline keymaps ----
 cmap <tab>     cmd-menu-complete
 cmap <backtab> cmd-menu-complete-back
 
 
-# ---- COMMANDS ----
+# ---- Commands ----
 
 # define a custom 'open' command
 # This command is called when current file is not a directory. You may want to
