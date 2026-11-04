@@ -131,6 +131,7 @@ map D trash
 
 map r rename
 map m push %mv<space>$fx<space> # move
+map o os-open
 
 
 # -- Sorting --
@@ -205,6 +206,13 @@ cmd open &{{
 	esac
 	# fallback to os
 	$OPENER "$f" &>/dev/null
+}}
+
+# Opens file(s) with OS
+cmd os-open &{{
+	while IFS= read -r line; do
+		$OPENER "$line" &>/dev/null
+	done <<< "$fx"
 }}
 
 cmd paste %{{
