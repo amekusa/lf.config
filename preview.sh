@@ -24,10 +24,12 @@ _preview() {
 		h=$(( $3 - 0 ))
 	fi
 
-	case "$(echo -- "$1" | tr '[:upper:]' '[:lower:]')" in
+	# file path in lowercase
+	local lc="$(tr '[:upper:]' '[:lower:]' <<< "$1")"
+	case "$lc" in
 	*.tar.*) _cmd tar tf "$1" ;;
 	*)
-		case "${1##*.}" in
+		case "${lc##*.}" in
 		zip) _cmd unzip -l "$1" ;;
 		rar) _cmd unrar l "$1" ;;
 		7z)  _cmd 7z l "$1" ;;
