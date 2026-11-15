@@ -165,8 +165,10 @@ map E push $$EDITOR<space>
 # start to input shell command
 map <enter> push !<space>$fx<left><left><left><left>
 
-# execute the file
-map x !$f
+# extract
+map x extract
+
+# execute
 map X $$f
 
 # mkdir
