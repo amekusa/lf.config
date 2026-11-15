@@ -287,6 +287,7 @@ cmd copy-path ${{
 
 # Extracts file(s).
 cmd extract ${{
+	set -f
 	while IFS= read -r line; do
 		lf -remote "send $id !clear; ~/.config/lf/chores.sh/xa '$line'"
 	done <<< "$fx"
