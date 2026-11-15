@@ -197,9 +197,9 @@ cmd open &{{
 		return
 		;;
 	application/*)
-		case "$(echo -- "$f" | tr '[:upper:]' '[:lower:]')" in
+		case "$(tr '[:upper:]' '[:lower:]' <<< "$f")" in
 		*.zip|*.7z|*.rar|*.tar|*.tar.*)
-			lf -remote "send $id !clear; ~/.config/lf/extract.sh \$f"
+			lf -remote "send $id !clear; ~/.config/lf/chores.sh/xa \$f"
 			return
 			;;
 		esac
