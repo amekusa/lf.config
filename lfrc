@@ -181,10 +181,11 @@ cmap <backtab> cmd-menu-complete-back
 
 # ---- Commands ----
 
-# define a custom 'open' command
-# This command is called when current file is not a directory. You may want to
-# use either file extensions and/or mime types here. Below uses an editor for
-# text files and a file opener for the rest.
+# NOTE: To call a command from another command:
+#         lf -remote "send $id <command-name>"
+
+# Opens current file.
+# Not called on a directory.
 cmd open &{{
 	set -f
 	case "$(file --mime-type -Lb "$f")" in
@@ -208,13 +209,14 @@ cmd open &{{
 	$OPENER "$f" &>/dev/null
 }}
 
-# Opens file(s) with OS
+# Opens file(s) with OS.
 cmd os-open &{{
 	while IFS= read -r line; do
 		$OPENER "$line" &>/dev/null
 	done <<< "$fx"
 }}
 
+# Pastes copied file(s).
 cmd paste %{{
 	set -f
 	load="$(< ~/.local/share/lf/files)"
@@ -250,15 +252,7 @@ cmd paste %{{
 	esac
 }}
 
-# define a custom 'rename' command without prompt for overwrite
-# cmd rename %[ -e $1 ] && printf "file exists" || mv $f $1
-# map r push :rename<space>
-
-# make sure trash folder exists
-# %mkdir -p ~/.trash
-
-# move current file or selected files to trash folder
-# (also see 'man mv' for backup/overwrite options)
+# Moves file(s) to trash folder.
 cmd trash %{{
 	set -f
 	if command -v trash &>/dev/null
@@ -267,20 +261,7 @@ cmd trash %{{
 	fi
 }}
 
-# define a custom 'delete' command
-# cmd delete ${{
-#     set -f
-#     printf "$fx\n"
-#     printf "delete?[y/n]"
-#     read ans
-#     [ "$ans" = "y" ] && rm -r $fx
-# }}
-
-# use '<delete>' key for either 'trash' or 'delete' command
-# map <delete> trash
-# map <delete> delete
-
-# send path(s) to clipboard
+# Sends path(s) to clipboard.
 cmd copy-path ${{
 	set -f
 	_cmd=echo
@@ -302,7 +283,14 @@ cmd copy-path ${{
 	unset _cmd _r _each
 }}
 
-# compress current file or selected files with tar and gunzip
+# Extracts file(s).
+cmd extract ${{
+	while IFS= read -r line; do
+		lf -remote "send $id !clear; ~/.config/lf/chores.sh/xa '$line'"
+	done <<< "$fx"
+}}
+
+# Compress file(s) with tar and gunzip.
 cmd tar ${{
 	set -f
 	mkdir $1
@@ -311,7 +299,7 @@ cmd tar ${{
 	rm -r $1
 }}
 
-# compress current file or selected files with zip
+# Compresses file(s) with zip.
 cmd zip ${{
 	set -f
 	mkdir $1
