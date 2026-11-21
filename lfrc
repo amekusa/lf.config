@@ -53,7 +53,7 @@ clearmaps # remove default bindings
 #
 #   Predefined Variables:
 #   $f  - File that the cursor on
-#   $fs - Selected files if there are any, each separated with `filesep`
+#   $fs - Selected files if there are any, each separated with `\n`
 #   $fx - Same as `$fs` if it's not empty, otherwise `$f`
 #   $id - ID of the lf client
 #
@@ -186,7 +186,7 @@ cmap <backtab> cmd-menu-complete-back
 # NOTE: To call a command from another command:
 #         lf -remote "send $id <command-name>"
 
-# Opens current file.
+# Opens $f.
 # Not called on a directory.
 cmd open &{{
 	set -f
@@ -211,14 +211,14 @@ cmd open &{{
 	$OPENER "$f" &>/dev/null
 }}
 
-# Opens file(s) with OS.
+# Opens $fx with OS.
 cmd os-open &{{
 	while IFS= read -r line; do
 		$OPENER "$line" &>/dev/null
 	done <<< "$fx"
 }}
 
-# Pastes copied file(s).
+# Pastes copied $fx.
 cmd paste %{{
 	set -f
 	load="$(< ~/.local/share/lf/files)"
@@ -254,7 +254,7 @@ cmd paste %{{
 	esac
 }}
 
-# Moves file(s) to trash folder.
+# Moves $fx to trash folder.
 cmd trash %{{
 	set -f
 	if command -v trash &>/dev/null
@@ -285,7 +285,7 @@ cmd copy-path ${{
 	unset _cmd _r _each
 }}
 
-# Extracts file(s).
+# Extracts $fx.
 cmd extract ${{
 	set -f
 	while IFS= read -r line; do
@@ -293,7 +293,7 @@ cmd extract ${{
 	done <<< "$fx"
 }}
 
-# Compress file(s) with tar and gunzip.
+# Compress $fx with tar and gunzip.
 cmd tar ${{
 	set -f
 	mkdir $1
@@ -302,7 +302,7 @@ cmd tar ${{
 	rm -r $1
 }}
 
-# Compresses file(s) with zip.
+# Compresses $fx with zip.
 cmd zip ${{
 	set -f
 	mkdir $1
