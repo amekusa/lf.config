@@ -266,23 +266,21 @@ cmd trash %{{
 # Sends path(s) to clipboard.
 cmd copy-path ${{
 	set -f
-	_cmd=echo
+	cmd=printf
 	case "$1" in
-		--realpath) _cmd=realpath ;;
-		--basename) _cmd=basename ;;
-		--dirname)  _cmd=dirname ;;
+		--realpath) cmd=realpath ;;
+		--basename) cmd=basename ;;
+		--dirname)  cmd=dirname ;;
 	esac
-	_r=''
-	for _each in $fx; do
-		_r="$_r"$'\n'"$($_cmd "$_each")"  # concat with linebreak ($'n')
+	paths=''
+	for each in $fx; do
+		paths="$paths"$'\n'"\"$($cmd "$each")\""  # concat with linebreak ($'\n')
 	done
-	_r="${_r:1}"
-	if command -v pbcopy &> /dev/null; then
-		echo "$_r" | pbcopy
-	elif command -v xclip &> /dev/null; then
-		echo "$_r" | xclip
-	fi
-	unset _cmd _r _each
+	paths="${paths:1}"
+	printf "%s" "$paths" | ~/.config/lf/chores.sh/cb
+	# tmp="$(mktemp)" || exit 1
+	# printf "%s" "$paths" > "$tmp"
+	# lf -remote "send $id &cat '$tmp' | ~/.config/lf/chores.sh/cb; rm -f -- '$tmp'"
 }}
 
 # Extracts $fx.
