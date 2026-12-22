@@ -39,6 +39,7 @@ set icons # enable icons
 set mouse # enable mouse interaction
 
 set tabstop 4 # tab width
+set truncatechar "…" # truncate symbol
 
 # enable incremental searching & filtering
 set incsearch true
