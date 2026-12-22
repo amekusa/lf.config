@@ -40,6 +40,10 @@ set mouse # enable mouse interaction
 
 set tabstop 4 # tab width
 
+# enable glob patterns
+set globfilter true
+set globsearch true
+
 # enable custom previewer
 set preview
 set previewer ~/.config/lf/preview.sh
