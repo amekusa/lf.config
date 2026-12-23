@@ -120,8 +120,8 @@ map <s-left>  invert
 map <s-right> toggle
 
 map v     :toggle; down # toggle selection + cursor up
-map <c-v> :toggle; up   # toggle selection + cursor down
-map V     invert   # invert selection
+map V     :toggle; up   # toggle selection + cursor down
+map <c-v> invert   # invert selection
 map u     unselect # clear selection
 
 map y
