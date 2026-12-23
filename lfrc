@@ -69,7 +69,7 @@ clearmaps # remove default bindings
 map ? maps # show keymaps
 map q quit
 map <c-r> reload
-map <esc> :unselect; clear; reload
+map <esc> :unselect; clear
 map . set hidden! # toggle hidden files
 
 # preview
