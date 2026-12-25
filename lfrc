@@ -272,7 +272,7 @@ cmd trash %{{
 }}
 
 # Sends path(s) to clipboard.
-cmd copy-path ${{
+cmd copy-path &{{
 	set -f
 	cmd=printf
 	case "$1" in
@@ -280,12 +280,14 @@ cmd copy-path ${{
 		--basename) cmd=basename ;;
 		--dirname)  cmd=dirname ;;
 	esac
-	paths=''
+	n=0; paths=''
 	for each in $fx; do
+		n=$((n+1))
 		paths="$paths"$'\n'"\"$($cmd "$each")\""  # concat with linebreak ($'\n')
 	done
 	paths="${paths:1}"
 	printf "%s" "$paths" | ~/.config/lf/chores.sh/cb
+	lf -remote "send $id :echo 'Copied $n path(s).'"
 	# tmp="$(mktemp)" || exit 1
 	# printf "%s" "$paths" > "$tmp"
 	# lf -remote "send $id &cat '$tmp' | ~/.config/lf/chores.sh/cb; rm -f -- '$tmp'"
