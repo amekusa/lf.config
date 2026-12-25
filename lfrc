@@ -294,7 +294,7 @@ cmd copy-path &{{
 		paths="$paths"$'\n'"\"$($cmd "$each")\""  # concat with linebreak ($'\n')
 	done
 	paths="${paths:1}"
-	printf "%s" "$paths" | ~/.config/lf/chores.sh/cb
+	printf "%s" "$paths" | ~/.config/lf/chores.sh/cb || exit 1
 	lf -remote "send $id :echo 'Copied $n path(s).'"
 	# tmp="$(mktemp)" || exit 1
 	# printf "%s" "$paths" > "$tmp"
