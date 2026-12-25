@@ -102,6 +102,15 @@ map G  bottom
 map <m-up>   scroll-up
 map <m-down> scroll-down
 
+# marking
+map m   mark-save
+map "'" mark-load
+map M   mark-remove
+
+# tagging
+map t tag-toggle
+map T :tag; tag-toggle
+
 
 # -- Search --
 map f find
