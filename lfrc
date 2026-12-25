@@ -147,7 +147,6 @@ map p paste
 map D trash
 
 map r rename
-map m push %mv<space>$fx<space> # move
 map o os-open
 
 
